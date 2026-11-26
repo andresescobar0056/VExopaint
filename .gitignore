@@ -1,0 +1,20 @@
+# Build outputs
+build/
+dist/
+out/
+*.exe
+*.dll
+*.zip
+*.obj
+*.o
+*.pdb
+*.log
+
+# Local environment & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+CMakeUserPresets.json
