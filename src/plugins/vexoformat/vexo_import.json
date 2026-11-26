@@ -1,0 +1,13 @@
+{
+    "Icon": "",
+    "Id": "VExoPaint Native Import Filter",
+    "NoDisplay": "true",
+    "Type": "Service",
+    "X-KDE-Import": "application/x-vexopaint",
+    "X-KDE-Library": "vexoimport",
+    "X-KDE-ServiceTypes": [
+        "Krita/FileFilter"
+    ],
+    "X-KDE-Weight": 1,
+    "X-KDE-Extensions": "vexo"
+}
