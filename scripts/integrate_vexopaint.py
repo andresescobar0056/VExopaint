@@ -75,27 +75,6 @@ def patch_main_cc(krita_root: Path):
     if 'i18n("VExoPaint")' not in txt and old_about in txt:
         txt = txt.replace(old_about, new_about, 1)
 
-    old_splash = '''    if (!args.noSplash()) {
-        QWidget *splash = new KisSplashScreen(480);
-        app.setSplashScreen(splash);
-    }'''
-
-    new_splash = '''    if (!args.noSplash()) {
-        const QString vexoSplash = KoResourcePaths::getApplicationRoot() + QStringLiteral("/share/vexopaint/branding/vexopaint_splash.svg");
-        if (QFile::exists(vexoSplash)) {
-            QPixmap sp(vexoSplash);
-            auto *splash = new QSplashScreen(sp);
-            splash->show();
-            app.setSplashScreen(splash);
-        } else {
-            QWidget *splash = new KisSplashScreen(480);
-            app.setSplashScreen(splash);
-        }
-    }'''
-
-    if "vexopaint_splash.svg" not in txt and old_splash in txt:
-        txt = txt.replace(old_splash, new_splash, 1)
-
     main_cc.write_text(txt, encoding="utf-8")
     print(f"Verified VExoPaint branding in {main_cc}")
 
