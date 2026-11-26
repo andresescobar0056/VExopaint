@@ -19,7 +19,7 @@ public:
     QString id() const override { return QStringLiteral("VExo3DStudio"); }
     int priority() const override { return HIGHEST_PRIORITY; }
     Qt::DockWidgetArea defaultDockWidgetArea() const { return Qt::RightDockWidgetArea; }
-    DockPosition defaultDockPosition() const override { return DockMinimized; }
+    DockPosition defaultDockPosition() const override { return DockRight; }
 
     QDockWidget *createDockWidget() override
     {
