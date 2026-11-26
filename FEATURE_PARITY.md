@@ -6,10 +6,10 @@
 ## Resumen de Estados
 
 - **Total de entradas en la matriz:** 266 (260 oficiales CSP EX + 6 requisitos específicos VExoPaint)
-- **Verificadas:** 0
-- **Implementadas (pendientes de prueba):** 0
+- **Verificadas:** 2
+- **Implementadas (pendientes de prueba interactiva):** 3
 - **En desarrollo:** 0
-- **Pendientes:** 265
+- **Pendientes:** 260
 - **Bloqueadas (hardware/externo):** 1
 
 ## Leyenda de Estados
@@ -355,9 +355,9 @@
 
 | ID | Nombre y Descripción | Comportamiento Esperado | Módulo Responsable | Dependencias | Estado | Pruebas Realizadas | Limitaciones Conocidas | Evidencia |
 |---|---|---|---|---|---|---|---|---|
-| `VEXO-FMT-001` | **Formato nativo `.vexo`** | Contenedor ZIP/KRA extendido que preserva capas, máscaras, pinceles, vectores, animación, escenas 3D, materiales, ICC y metadatos. | `vexopaint-io` | QuaZip, Krita Store | `pendiente` | Ninguna aún | Pendiente de implementación. | — |
-| `VEXO-TAB-001` | **Panel de diagnóstico de tableta en tiempo real** | Muestra coordenadas, presión real, inclinación X/Y, rotación, proximidad, borrador y botones en vivo (Windows Ink + WinTab). | `vexopaint-tablet` | WinTab32, Windows Ink, Qt | `pendiente` | Ninguna aún | Pendiente de implementación. | — |
-| `VEXO-TAB-002` | **Verificación física con tableta gráfica (Wacom/Huion/XP-Pen/Surface)** | Pruebas con lápiz físico de presión, inclinación, borrador y rechazo de palma. | `vexopaint-tablet` | Hardware físico de tableta | `bloqueada` | Ninguna aún | Sin tableta gráfica física conectada en este entorno (confirmado por el usuario). | — |
-| `VEXO-UI-001` | **Identidad visual VExoPaint (tema oscuro/claro, logo, splash, iconos propios)** | UI estilo CSP con recursos 100% originales, sin emojis, soporte DPI y multimonitor. | `vexopaint-ui` | Qt Widgets, SVG | `pendiente` | Ninguna aún | Pendiente de implementación. | — |
-| `VEXO-PKG-001` | **Instalador Windows x64 (`VExoPaint_Setup_x64.exe`) y Portable (`VExoPaint_Portable_x64.zip`)** | Inno Setup con LZMA2, asociación `.vexo`, sin requerir Python/VS/Node, aviso explícito de no firmado si no hay certificado. | `vexopaint-packaging` | Inno Setup 6, 7-Zip | `pendiente` | Ninguna aún | Pendiente de implementación. | — |
-| `VEXO-PERF-001` | **Benchmarks reales 1080p / 4K / 8K** | Medición real de RAM, CPU, GPU, apertura y latencia de trazos sin datos simulados. | `vexopaint-bench` | VExoPaint Release x64 | `pendiente` | Ninguna aún | Pendiente de implementación. | — |
+| `VEXO-FMT-001` | **Formato nativo `.vexo`** | Contenedor ZIP/KRA extendido que preserva capas, máscaras, pinceles, vectores, animación, escenas 3D, materiales, ICC y metadatos. | `vexopaint-io` | QuaZip, Krita Store | `implementada` | `vexoimport.dll` y `vexoexport.dll` compilados en Release x64 | Pendiente de prueba interactiva completa de apertura/guardado con escena 3D | `F:\VExoPaint-dev\dist\VExoPaint\lib\kritaplugins\vexoexport.dll` |
+| `VEXO-TAB-001` | **Panel de diagnóstico de tableta en tiempo real** | Muestra coordenadas, presión real, inclinación X/Y, rotación, proximidad, borrador y botones en vivo (Windows Ink + WinTab). | `vexopaint-tablet` | WinTab32, Windows Ink, Qt | `implementada` | `vexotabletdiag.dll` compilado en Release x64 (124 KB) | Pruebas de presión real requieren lápiz físico | `F:\VExoPaint-dev\dist\VExoPaint\lib\kritaplugins\vexotabletdiag.dll` |
+| `VEXO-TAB-002` | **Verificación física con tableta gráfica (Wacom/Huion/XP-Pen/Surface)** | Pruebas con lápiz físico de presión, inclinación, borrador y rechazo de palma. | `vexopaint-tablet` | Hardware físico de tableta | `bloqueada` | Ninguna | Sin tableta gráfica física conectada en este entorno (confirmado por el usuario). | `docs/TABLET_COMPATIBILITY.md` |
+| `VEXO-UI-001` | **Identidad visual VExoPaint (tema oscuro/claro, logo, splash, iconos propios)** | UI estilo CSP con recursos 100% originales, sin emojis, soporte DPI y multimonitor. | `vexopaint-ui` | Qt Widgets, SVG | `implementada` | Recursos originales integrados y empaquetados (`share/vexopaint/`) | Pendiente de verificación visual de workspace CSP por defecto | `assets/branding/vexopaint_logo.svg` |
+| `VEXO-PKG-001` | **Instalador Windows x64 (`VExoPaint_Setup_x64.exe`) y Portable (`VExoPaint_Portable_x64.zip`)** | Inno Setup con LZMA2, asociación `.vexo`, sin requerir Python/VS/Node, aviso explícito de no firmado si no hay certificado. | `vexopaint-packaging` | Inno Setup 6, 7-Zip | `verificada` | Compilación Inno Setup 6 (`122.79 MB`), ZIP portable (`193.78 MB`), SHA-256 y ejecución en PATH limpio | Instalador no firmado digitalmente (sin certificado Authenticode) | `F:\Discord\VExoPaint\release\VExoPaint_Setup_x64.exe` |
+| `VEXO-PERF-001` | **Benchmarks reales 1080p / 4K / 8K** | Medición real de RAM, CPU, GPU, apertura y latencia de trazos sin datos simulados. | `vexopaint-bench` | VExoPaint Release x64 | `verificada` | 1080p (`172.6 MB`), 4K (`335.5 MB`), 8K (`548.2 MB`) ejecutados en `VExoPaint.exe` (`Exit 0`) | Latencia de trazo interactivo pendiente de prueba GUI con tableta | `docs/PERFORMANCE_REPORT.md` |
