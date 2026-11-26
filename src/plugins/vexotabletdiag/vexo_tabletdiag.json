@@ -1,0 +1,9 @@
+{
+    "Id": "VExoTabletDiagnostics",
+    "Type": "Service",
+    "X-KDE-Library": "vexotabletdiag",
+    "X-KDE-ServiceTypes": [
+        "Krita/Dock"
+    ],
+    "X-Krita-Version": "28"
+}

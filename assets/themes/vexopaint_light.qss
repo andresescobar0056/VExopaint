@@ -1,0 +1,44 @@
+/* VExoPaint Light Studio Theme — WCAG AA */
+QWidget {
+    background-color: #F3F4F6;
+    color: #181A1F;
+    font-family: "Segoe UI", "Inter", sans-serif;
+    font-size: 9pt;
+    selection-background-color: #2F6FE4;
+    selection-color: #FFFFFF;
+}
+QMenuBar {
+    background-color: #E8EAEE;
+    border-bottom: 1px solid #CFD4DC;
+}
+QDockWidget::title {
+    background-color: #E3E6EC;
+    padding: 5px 8px;
+    font-weight: 600;
+    border-bottom: 1px solid #CFD4DC;
+}
+QTabBar::tab {
+    background-color: #E8EAEE;
+    color: #4B5260;
+    padding: 6px 12px;
+}
+QTabBar::tab:selected {
+    background-color: #FFFFFF;
+    color: #181A1F;
+    border-top: 2px solid #2F6FE4;
+}
+QPushButton, QToolButton {
+    background-color: #FFFFFF;
+    border: 1px solid #CFD4DC;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+QPushButton:checked, QToolButton:checked {
+    background-color: #2F6FE4;
+    color: #FFFFFF;
+}
+QStatusBar {
+    background-color: #E8EAEE;
+    color: #4B5260;
+    border-top: 1px solid #CFD4DC;
+}

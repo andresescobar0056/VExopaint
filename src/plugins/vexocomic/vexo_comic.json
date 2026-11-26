@@ -1,0 +1,9 @@
+{
+    "Id": "VExoComicWebtoon",
+    "Type": "Service",
+    "X-KDE-Library": "vexocomic",
+    "X-KDE-ServiceTypes": [
+        "Krita/Dock"
+    ],
+    "X-Krita-Version": "28"
+}

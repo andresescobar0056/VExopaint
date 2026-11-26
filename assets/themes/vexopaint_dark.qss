@@ -1,0 +1,70 @@
+/* VExoPaint Dark Studio Theme — Designed with ui-ux-pro-max WCAG AA tokens */
+QWidget {
+    background-color: #222428;
+    color: #ECEEF2;
+    font-family: "Segoe UI", "Inter", sans-serif;
+    font-size: 9pt;
+    selection-background-color: #4C8BF5;
+    selection-color: #FFFFFF;
+}
+QMainWindow::separator {
+    background: #1A1B1E;
+    width: 3px;
+    height: 3px;
+}
+QMenuBar {
+    background-color: #1D1F23;
+    border-bottom: 1px solid #2F333B;
+}
+QMenuBar::item:selected {
+    background-color: #363A42;
+}
+QMenu {
+    background-color: #26292E;
+    border: 1px solid #3A3F49;
+}
+QMenu::item:selected {
+    background-color: #4C8BF5;
+    color: #FFFFFF;
+}
+QDockWidget {
+    titlebar-close-icon: none;
+    border: 1px solid #1A1B1E;
+}
+QDockWidget::title {
+    background-color: #2B2E33;
+    padding: 5px 8px;
+    font-weight: 600;
+    border-bottom: 1px solid #1A1B1E;
+}
+QTabBar::tab {
+    background-color: #26292E;
+    color: #A0A6B2;
+    padding: 6px 12px;
+    border-right: 1px solid #1A1B1E;
+}
+QTabBar::tab:selected {
+    background-color: #2B2E33;
+    color: #ECEEF2;
+    border-top: 2px solid #4C8BF5;
+}
+QPushButton, QToolButton {
+    background-color: #2B2E33;
+    border: 1px solid #3A3F49;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+QPushButton:hover, QToolButton:hover {
+    background-color: #363A42;
+    border-color: #4C8BF5;
+}
+QPushButton:checked, QToolButton:checked {
+    background-color: #4C8BF5;
+    color: #FFFFFF;
+    border-color: #6EA8FE;
+}
+QStatusBar {
+    background-color: #1A1B1E;
+    color: #A0A6B2;
+    border-top: 1px solid #2F333B;
+}
