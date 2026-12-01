@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 
 $Exe = "F:\VExoPaint-dev\dist\VExoPaint\bin\VExoPaint.exe"
 $Report = "F:\Discord\VExoPaint\docs\PERFORMANCE_REPORT.md"
@@ -26,8 +26,6 @@ New-Item -ItemType Directory -Force -Path $benchDir | Out-Null
 python -c "
 import struct, zlib, os
 def make_png(path, w, h):
-    raw = b''.join(b'\x00' + (bytes([(x + y) & 255, (x * 2) & 255, (y * 2) & 255, 255]) * (w // 1))[:w*4] for y in range(min(h, 1)))
-    # Fast solid gradient row repeated to keep generator fast
     row = b'\x00' + bytes([40, 80, 160, 255]) * w
     data = zlib.compress(row * h, level=1)
     def chunk(tag, payload):
